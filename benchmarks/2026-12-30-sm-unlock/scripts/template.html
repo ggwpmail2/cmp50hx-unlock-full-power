@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CMP 50HX: анлок SM</title>
+<title>CMP 50HX: анлок SM и разгон</title>
 <style>/*FONTS*/
-:root{color-scheme:dark;--bg:#07130f;--mask:#0c1f18;--mask2:#12301f;--line:#214536;--ink:#f0f7ee;--soft:#a6bfb1;--was:#64897a;--on:#c8ff2e;--cu:#d98a55;--d:"Unbounded",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#07130f;--mask:#0c1f18;--mask2:#12301f;--line:#214536;--ink:#f0f7ee;--soft:#a6bfb1;--was:#64897a;--on:#c8ff2e;--cu:#d98a55;--oc:#ff9440;--d:"Unbounded",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 section{padding:clamp(48px,7vw,104px) max(5vw,18px,calc((100% - 1240px)/2))}
@@ -13,20 +13,20 @@ h3{font-size:20px;line-height:1.25;margin:0;font-weight:600}
 p{margin:0;color:var(--soft);max-width:68ch;text-wrap:pretty}section>p{margin-bottom:38px}
 small{font-size:14px;color:var(--soft);line-height:1.4}b{font-weight:600}
 .num{font-family:var(--d);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.on{color:var(--on)}
+.on{color:var(--on)}.hot{color:var(--oc)}
 
 .hero{background:radial-gradient(90% 110% at 78% 45%,#1a4a30 0,#0c1f18 48%,var(--bg) 100%);padding-block:clamp(32px,4vw,60px)}
 .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4vw,64px);align-items:center}
 .sw{display:inline-flex;background:#07130f;border:1px solid var(--line);border-radius:99px;padding:4px;margin-top:30px}
-.sw button{font:600 16px "Golos Text",system-ui,sans-serif;border:0;border-radius:99px;min-height:44px;padding:0 22px;background:none;color:var(--soft);cursor:pointer}
-.sw button[aria-pressed=true]{background:var(--was);color:#04100b}.on-state .sw button[aria-pressed=true]{background:var(--on)}
+.sw button{white-space:nowrap;font:600 16px "Golos Text",system-ui,sans-serif;border:0;border-radius:99px;min-height:44px;padding:0 22px;background:none;color:var(--soft);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--was);color:#04100b}.on-state .sw button[aria-pressed=true]{background:var(--on)}.oc-state .sw button[aria-pressed=true]{background:var(--oc)}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;gap:8px;flex-wrap:wrap}.cap .num{font-size:clamp(20px,2.4vw,32px)}
 svg{display:block;width:100%;height:auto}
 .c{fill:#3f6656}.o{fill:none;stroke:#2d5040;stroke-width:1}
 .g{fill:#132b21;stroke:#2d5040;stroke-width:1;transition:fill .35s,stroke .35s;transition-delay:calc(var(--i)*45ms)}
-.on-state .g{fill:var(--on);stroke:#efffb8}
+.on-state .g{fill:var(--on);stroke:#efffb8}.c{transition:fill .5s}.oc-state .c{fill:#b9622a}.oc-state .g{fill:var(--oc);stroke:#ffd9b8}.oc-state .halo{filter:hue-rotate(-50deg)}
 .halo{opacity:0;transition:opacity .9s}.on-state .halo{opacity:1}
 
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--on);color:#0a1a08;padding:0 max(5vw,18px,calc((100% - 1240px)/2))}
@@ -35,64 +35,73 @@ svg{display:block;width:100%;height:auto}
 .wait{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(28px,5vw,72px)}
 .wait header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.wait header .num{font-size:clamp(24px,2.7vw,36px);line-height:1;white-space:nowrap}
 .ln{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:center;margin-top:7px;font-size:15px;color:var(--soft)}
-.tr{display:flex;align-items:center;gap:10px}.tr i{height:22px;background:var(--was);border-radius:0 5px 5px 0;flex:none}.tr b{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.ln.n i{background:var(--on)}
+.tr{display:flex;align-items:center;gap:10px}.tr i{height:22px;background:var(--was);border-radius:0 5px 5px 0;flex:none}.tr b{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.ln.n i{background:var(--on)}.ln.h i{background:var(--oc)}
 
 .alt{background:var(--mask)}
 .lad{display:grid;gap:4px}.st{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
-.st small{display:block}.st .tr i{height:34px;background:var(--on)}.st .num{font-size:clamp(19px,2vw,27px);color:var(--ink)}.st.top i{background:repeating-linear-gradient(135deg,var(--cu) 0 7px,#a9653a 7px 10px)}.st .zero{width:3px!important;background:var(--was)!important}
+.st small{display:block}.st .tr i{height:34px;background:var(--on);border-radius:0}.st .tr i.o2{background:var(--oc);margin-left:-8px;border-radius:0 5px 5px 0}.st .num{font-size:clamp(19px,2vw,27px);color:var(--ink)}.st.top i{background:repeating-linear-gradient(135deg,var(--on) 0 7px,#8fbd1c 7px 10px)}.st .zero{width:3px!important;background:var(--was)!important}
 
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .mod{background:var(--mask);border-radius:18px;padding:clamp(18px,2.2vw,30px)}
 .mod header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
 .duo h4{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
-.q{padding:9px 0}.q div{display:flex;justify-content:space-between;gap:6px;font-size:15px;align-items:baseline}.q em{font-style:normal;color:var(--soft)}.q u{display:block;text-decoration:none;height:7px;margin-top:3px;background:var(--was);border-radius:0 4px 4px 0}.q u+u{background:var(--on)}
+.q{padding:9px 0}.q div{display:flex;justify-content:space-between;gap:6px;font-size:15px;align-items:baseline}.q em{font-style:normal;color:var(--soft)}.q u{display:block;text-decoration:none;height:7px;margin-top:3px;background:var(--was);border-radius:0 4px 4px 0}.q u+u{background:var(--on)}.q u+u+u{background:var(--oc)}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin:-18px 0 32px;font-size:15px;color:var(--soft)}.key span{display:flex;align-items:center;gap:9px}.key i{width:22px;height:11px;border-radius:0 4px 4px 0;background:var(--was)}.key .k1{background:var(--on)}.key .k2{background:var(--oc)}
+.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}.pw p{margin-top:12px}.pw .num{font-size:clamp(30px,4vw,54px);line-height:1.1;display:block}
 .q.no{color:var(--soft);font-size:14px;line-height:1.35}.q.no div{font-size:15px}.duo>div{display:grid;grid-auto-rows:1fr;grid-template-rows:auto}.q span{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .phy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px)}.phy svg{max-width:300px;margin-bottom:16px}.phy p{margin-top:8px}
 .cond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.cond b{display:block;font-size:20px;line-height:1.3}
 .cav{columns:2;column-gap:56px;margin-top:36px;padding:0;list-style:none;color:var(--soft);font-size:16px}.cav li{break-inside:avoid;padding:0 0 14px}
 details{margin-top:26px;border-top:1px solid var(--line)}summary{min-height:58px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::before{content:"+";font:400 26px var(--d);margin-right:12px;color:var(--on)}details[open] summary::before{content:"–"}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--mask)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
 footer{padding:28px max(5vw,18px,calc((100% - 1240px)/2)) 44px;color:var(--soft);font-size:15px;background:var(--mask)}a{color:var(--ink)}
-@media(min-width:941px){.kpi{column-gap:24px}}@media(max-width:940px){.hg,.wait,.mods{grid-template-columns:minmax(0,1fr)}.kpi,.cond{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:941px){.kpi{column-gap:24px}}@media(max-width:940px){.hg,.wait,.mods,.pw{grid-template-columns:minmax(0,1fr)}.kpi,.cond{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){body{font-size:16px}.phy{grid-template-columns:minmax(0,1fr)}.cav{columns:1}.st{grid-template-columns:minmax(0,1fr);gap:7px}.kpi div{padding:16px 10px 16px 0}}
-@media(max-width:430px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.sw{display:flex}.sw button{flex:auto;padding:0 10px;font-size:15px}.duo{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<section class="hero on-state" id="hero"><div class="hg">
+<section class="hero on-state oc-state" id="hero"><div class="hg">
 <div><h1>Разбудили 22 блока, которые спали в кристалле</h1>
-<p>В майнинговых CMP 50HX стоит большой чип TU102, но часть его вычислительных блоков (SM) отключена. Мы включили их на двух картах и измерили, что это даёт нейросетям.</p>
-<div class="sw" role="group" aria-label="Состояние карт"><button id="b0" aria-pressed="false">До анлока</button><button id="b1" aria-pressed="true">После</button></div></div>
+<p>В майнинговых CMP 50HX стоит большой чип TU102, но часть его вычислительных блоков (SM) отключена. Мы включили их на двух картах, затем разогнали ядро и память и измерили, что это даёт нейросетям.</p>
+<div class="sw" role="group" aria-label="Состояние карт"><button id="b0" aria-pressed="false">До анлока</button><button id="b1" aria-pressed="false">Анлок SM</button><button id="b2" aria-pressed="true">Анлок + разгон</button></div></div>
 <div><div class="cards" id="cards"></div><p style="margin-top:14px"><small>Каждая клетка — один SM. В полном TU102 их 72. Расположение клеток условное.</small></p></div>
 </div></section>
 <div class="kpi" id="kpi"></div>
 
 <section><h2>Меньше ждать первого слова</h2>
 <p>Сколько секунд модель читает длинный промпт, прежде чем начать отвечать. Короче полоса — лучше.</p>
+<div class="key"><span><i></i>56 SM, 200 Вт</span><span><i class="k1"></i>66 и 68 SM, 200 Вт</span><span><i class="k2"></i>66 и 68 SM с разгоном, 215 Вт</span></div>
 <div class="wait" id="wait"></div></section>
 
-<section class="alt"><h2>Блоков больше на 20&nbsp;%. Куда делась остальная скорость?</h2>
-<p>До моделей доходит примерно половина прибавки при чтении и треть при генерации. Вероятные причины: лимит мощности и видеопамять, которая быстрее не стала.</p>
+<section class="alt"><h2>Что дал анлок, а что добавил разгон</h2>
+<p>Анлок сильнее помогает чтению промпта. Разгон ускоряет и генерацию: вместе с ядром быстрее стала видеопамять, на которую анлок не влияет.</p>
+<div class="key"><span><i class="k1"></i>анлок SM</span><span><i class="k2"></i>разгон сверху</span></div>
 <div class="lad" id="lad"></div></section>
 
-<section><h2>Все модели до и после</h2>
-<p>Токены в секунду, среднее двух прогонов. Серая полоса: 56 SM, лаймовая: 66 и 68&nbsp;SM. Масштаб полос свой в каждой колонке.</p>
+<section><h2>Все модели в трёх режимах</h2>
+<p>Токены в секунду, среднее двух прогонов. Процент показывает общий прирост к 56&nbsp;SM. Масштаб полос свой в каждой колонке.</p>
+<div class="key"><span><i></i>56 SM, 200 Вт</span><span><i class="k1"></i>66 и 68 SM, 200 Вт</span><span><i class="k2"></i>66 и 68 SM с разгоном, 215 Вт</span></div>
 <div class="mods" id="mods"></div></section>
 
-<section class="alt"><h2>Что сдерживает карты</h2><p>Замеры на Qwen4 под нагрузкой. Вклад каждой причины отдельно не измеряли.</p>
+<section class="alt"><h2>Как разгоняли</h2><p>Кривую частоты сдвинули вверх: на том же напряжении ядро работает быстрее. Сверху поставили потолок частоты, память подняли отдельно.</p>
+<div class="cond"><div><b>Ядро +200 МГц</b><small>сдвиг кривой, то есть андервольт</small></div><div><b>Потолок 1905 МГц</b><small>выше карты не поднимаются</small></div><div><b>Память +1200</b><small>7600 вместо 7000 МГц, копирование быстрее на 8 %</small></div><div><b>Лимит 215 Вт</b><small>заводской максимум 225 Вт</small></div></div>
+<div class="pw" style="margin-top:56px"><div><span class="num hot" id="p225"></span><p>Столько в среднем теряют модели на лимите 215 Вт вместо 225. Разница в пределах разброса между прогонами, поэтому для постоянной работы оставили 215 Вт.</p></div><div><span class="num hot">0 ошибок</span><p>Результаты вычислений и копирования памяти сверяли бит в бит, около двух минут на карту. Более жёсткий режим (+250, память +1500, 1950 МГц) тоже прошёл, но только на 56 SM.</p></div></div></section>
+
+<section><h2>Ватты, частота, температура</h2><p>Замеры на Qwen4 под нагрузкой, анлок с разгоном.</p>
 <div class="phy" id="phy"></div>
 <details><summary>Частоты, ватты и температура по всем моделям</summary><div class="scroll"><table id="clk"></table></div></details></section>
 
-<section><h2>Как сравнивали</h2><p>Одинаковое железо, движки и промпты. Кроме числа SM, отличалась только сборка драйвера.</p>
-<div class="cond"><div><b>PCIe Gen2 x16</b><small>обе карты, 5 GT/s</small></div><div><b>ReBAR 32 ГБ, P2P</b><small>включены до и после</small></div><div><b>Лимит 200 Вт</b><small>на каждую карту</small></div><div><b>По 2 прогона</b><small>те же движки и промпты</small></div></div>
-<ul class="cav"><li><b>Разные сборки драйвера.</b> «До» снято на стандартном анлоке xrip, «после» на efi-native. Версия одна, 610.43.03.</li><li><b>Swift Next колеблется.</b> Генерация между прогонами отличалась до 11 %, её прибавка примерная.</li><li><b>Движки.</b> Qwen4 и Swift Next на Strata v0.2.42, Muse Glimmer на vLLM 0.32, всё собрано под sm_75.</li><li><b>TP2 и PP2.</b> TP2 делит между картами каждый слой, PP2 отдаёт каждой карте свою часть слоёв.</li></ul></section>
+<section class="alt"><h2>Как сравнивали</h2><p>Одинаковое железо, движки и промпты во всех трёх режимах.</p>
+<div class="cond"><div><b>PCIe Gen2 x16</b><small>обе карты, 5 GT/s</small></div><div><b>ReBAR 32 ГБ, P2P</b><small>включены во всех режимах</small></div><div><b>200 → 215 Вт</b><small>выше лимит только у разгона</small></div><div><b>По 2 прогона</b><small>те же движки и промпты</small></div></div>
+<ul class="cav"><li><b>Разные сборки драйвера.</b> 56 SM сняты на стандартном анлоке xrip, остальное на efi-native. Версия одна, 610.43.03.</li><li><b>Swift Next колеблется.</b> Генерация между прогонами отличалась до 11 %, её прибавка примерная.</li><li><b>Стабильность.</b> Длительной проверки на много часов пока не было. Другой экземпляр карты может не взять эти частоты.</li><li><b>Движки.</b> Qwen4 и Swift Next на Strata v0.2.42, Muse Glimmer на vLLM 0.32, всё собрано под sm_75.</li><li><b>TP2 и PP2.</b> TP2 делит между картами каждый слой, PP2 отдаёт каждой карте свою часть слоёв.</li></ul></section>
 
-<section class="alt"><h2>Точные цифры</h2><p>Прогон 1 / прогон 2, токены в секунду.</p><div class="scroll"><table id="all"></table></div></section>
+<section><h2>Точные цифры</h2><p>Прогон 1 / прогон 2, токены в секунду.</p><div class="scroll"><table id="all"></table></div></section>
 <footer>2× CMP 50HX 20 ГБ, 29–30 декабря 2026. Сырые логи и скрипты: <a href="https://github.com/ggwpmail2/cmp50hx-unlock-full-power/tree/master/benchmarks/2026-12-30-sm-unlock">github.com/ggwpmail2/cmp50hx-unlock-full-power</a></footer>
 <script>{
 const D=/*DATA*/;
-const $=i=>document.getElementById(i),av=a=>(a[0]+a[1])/2,gn=p=>(av(p[1])/av(p[0])-1)*100,
+const $=i=>document.getElementById(i),av=a=>(a[0]+a[1])/2,gn=p=>(av(p[2])/av(p[0])-1)*100,g1=p=>(av(p[1])/av(p[0])-1)*100,
 f=(x,n=x>=100?0:1)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}),
 pc=x=>{const r=Math.round(x);return(r>0?'+':r<0?'−':'')+Math.abs(r)+' %'},mean=a=>a.reduce((s,x)=>s+x,0)/a.length,
 short=['Qwen4','Swift Next','Muse TP2','Muse PP2'];
@@ -105,19 +114,20 @@ return `<div><svg viewBox="0 0 300 322" role="img" aria-label="${id}: было 5
 <rect x="74" y="72" width="152" height="240" rx="6" fill="#0a1611" stroke="#d98a55" stroke-opacity=".6"/><rect x="86" y="84" width="128" height="216" rx="3" fill="#0e221a"/><ellipse class="halo" cx="150" cy="272" rx="125" ry="62" fill="url(#h${k})"/>${c}</svg>
 <div class="cap"><h3>${id}</h3><span class="num" data-k="${k}">${k} SM</span></div></div>`};
 $('cards').innerHTML=card(66,'GPU0')+card(68,'GPU1');
-const set=o=>{$('hero').classList.toggle('on-state',o);$('b0').setAttribute('aria-pressed',!o);$('b1').setAttribute('aria-pressed',o);document.querySelectorAll('[data-k]').forEach(e=>{e.textContent=(o?e.dataset.k:56)+' SM';e.classList.toggle('on',o)})};
-$('b0').onclick=()=>set(false);$('b1').onclick=()=>set(true);set(true);
-const rows=D.llm.flatMap(m=>m.rows),lp=rows.filter(r=>r.n!=='короткий'),ppg=lp.map(r=>gn(r.pp)),tgg=rows.map(r=>gn(r.tg)),tm=Math.max(...D.clk.map(c=>c.b.t));
-$('kpi').innerHTML=[['112 → 134','активных SM на двух картах'],['до '+pc(Math.max(...ppg)),'быстрее читает промпт'],['до '+pc(Math.max(...tgg)),'быстрее пишет ответ'],[tm+' °C','максимум при работе моделей после анлока']].map(([a,b])=>`<div><span class="num">${a}</span><span>${b}</span></div>`).join('');
+const set=m=>{$('hero').classList.toggle('on-state',m>0);$('hero').classList.toggle('oc-state',m>1);[0,1,2].forEach(i=>$('b'+i).setAttribute('aria-pressed',i===m));document.querySelectorAll('[data-k]').forEach(e=>{e.textContent=(m?e.dataset.k:56)+' SM';e.classList.toggle('on',m===1);e.classList.toggle('hot',m===2)})};
+[0,1,2].forEach(i=>$('b'+i).onclick=()=>set(i));set(2);
+const rows=D.llm.flatMap(m=>m.rows),lp=rows.filter(r=>r.n!=='короткий'),ppg=lp.map(r=>gn(r.pp)),tgg=rows.map(r=>gn(r.tg)),tm=Math.max(...D.clk.map(c=>c.c.t)),sp=lp.map(r=>g1(r.pp)),st=rows.map(r=>g1(r.tg));
+$('kpi').innerHTML=[['112 → 134','активных SM на двух картах'],['до '+pc(Math.max(...ppg)),'быстрее читает промпт'],['до '+pc(Math.max(...tgg)),'быстрее пишет ответ'],[tm+' °C','максимум при работе моделей с разгоном']].map(([a,b])=>`<div><span class="num">${a}</span><span>${b}</span></div>`).join('');
 const wm=Math.max(...D.wait.flatMap(w=>w.v.map(av)));
-$('wait').innerHTML=D.wait.map((w,i)=>{const[a,b]=w.v.map(av),l=(t,v,c)=>`<div class="ln ${c}"><span>${t}</span><div class="tr"><i style="width:calc((100% - 74px)*${v/wm})"></i><b>${f(v,1)} с</b></div></div>`;return `<div><header><div><h3>${short[i]}</h3><small>промпт ${w.n} токенов</small></div><span class="num on">−${f(a-b,1)} с</span></header>${l('56 SM',a,'')}${l('66/68',b,'n')}</div>`}).join('');
-const M=D.micro,L=[['Активные SM','столько блоков добавили',(134/112-1)*100,'top'],['Расчёты FP32','перемножение матриц',mean(M.fp32.map(gn))],['Расчёты FP16','перемножение матриц',mean(M.fp16.map(gn))],['Чтение промпта','среднее по всем моделям, от 2,4k токенов',mean(ppg)],['Генерация ответа','среднее по всем моделям',mean(tgg)],['Видеопамять','скорость копирования',mean(M.vram.map(gn))],['PCIe и P2P','обмен с хостом и между картами',mean([...M.h2d,...M.d2h,M.p2p].map(gn))]];
-$('lad').innerHTML=L.map(([a,b,v,c])=>`<div class="st ${c||''}"><div><h3>${a}</h3><small>${b}</small></div><div class="tr"><i ${v<2?'class="zero"':''} style="width:calc((100% - 100px)*${Math.max(v,0)/20})"></i><span class="num">${pc(v)}</span></div></div>`).join('');
-$('mods').innerHTML=D.llm.map(m=>{const col=(k,t)=>{const R=m.rows.filter(r=>k==='tg'||r.n!=='короткий'),mx=Math.max(...R.map(r=>Math.max(...r[k].map(av))));return `<div><h4>${t}</h4>${k==='pp'?'<div class="q no"><div><em>короткий</em></div>не сравниваем: меньше секунды</div>':''}${R.map(r=>`<div class="q"><div><em>${r.n}</em><b class="on">${pc(gn(r[k]))}</b></div><div><span>${f(av(r[k][0]))} → <b>${f(av(r[k][1]))}</b></span></div><u style="width:${av(r[k][0])/mx*100}%"></u><u style="width:${av(r[k][1])/mx*100}%"></u></div>`).join('')}</div>`};return `<article class="mod"><header><h3>${m.name}</h3><small>${m.eng}</small></header><div class="duo">${col('pp','Чтение промпта')}${col('tg','Генерация')}</div></article>`}).join('');
+$('wait').innerHTML=D.wait.map((w,i)=>{const[a,b,c]=w.v.map(av),l=(t,v,c)=>`<div class="ln ${c}"><span>${t}</span><div class="tr"><i style="width:calc((100% - 74px)*${v/wm})"></i><b>${f(v,1)} с</b></div></div>`;return `<div><header><div><h3>${short[i]}</h3><small>промпт ${w.n} токенов</small></div><span class="num hot">−${f(a-c,1)} с</span></header>${l('56 SM',a,'')}${l('66/68',b,'n')}${l('разгон',c,'h')}</div>`}).join('');
+const M=D.micro,G=(k,h)=>mean(M[k].map(h)),L=[['Активные SM','столько блоков добавили',(134/112-1)*100,(134/112-1)*100,'top'],['Расчёты FP32','перемножение матриц',G('fp32',g1),G('fp32',gn)],['Расчёты FP16','перемножение матриц',G('fp16',g1),G('fp16',gn)],['Чтение промпта','среднее по всем моделям, от 2,4k токенов',mean(sp),mean(ppg)],['Генерация ответа','среднее по всем моделям',mean(st),mean(tgg)],['Видеопамять','скорость копирования',G('vram',g1),G('vram',gn)],['PCIe и P2P','обмен с хостом и между картами',mean([...M.h2d,...M.d2h,M.p2p].map(g1)),mean([...M.h2d,...M.d2h,M.p2p].map(gn))]];
+$('lad').innerHTML=L.map(([a,b,v,t,c])=>{const w=x=>`width:calc((100% - 110px)*${Math.max(x,0)/28})`,z=v<2,y=t-Math.max(v,0);return `<div class="st ${c||''}"><div><h3>${a}</h3><small>${b}</small></div><div class="tr"><i ${z?'class="zero"':''} style="${w(v)}"></i>${y>1?`<i class="o2" style="${w(y)}"></i>`:''}<span class="num">${pc(t)}</span></div></div>`}).join('');
+$('p225').textContent='−'+f(D.p225,1)+' %';
+$('mods').innerHTML=D.llm.map(m=>{const col=(k,t)=>{const R=m.rows.filter(r=>k==='tg'||r.n!=='короткий'),mx=Math.max(...R.map(r=>Math.max(...r[k].map(av))));return `<div><h4>${t}</h4>${k==='pp'?'<div class="q no"><div><em>короткий</em></div>не сравниваем: меньше секунды</div>':''}${R.map(r=>`<div class="q"><div><em>${r.n}</em><b class="hot">${pc(gn(r[k]))}</b></div><div><span>${r[k].map((x,i)=>i===2?`<b>${f(av(x))}</b>`:f(av(x))).join(' → ')}</span></div>${r[k].map(x=>`<u style="width:${av(x)/mx*100}%"></u>`).join('')}</div>`).join('')}</div>`};return `<article class="mod"><header><h3>${m.name}</h3><small>${m.eng}</small></header><div class="duo">${col('pp','Чтение промпта')}${col('tg','Генерация')}</div></article>`}).join('');
 const q=D.clk.find(c=>c.m==='Qwen4');
-const gauge=(p,t,u)=>{const r=80,a=Math.PI*(1-p),x=100+r*Math.cos(a),y=100-r*Math.sin(a);return `<svg viewBox="0 0 200 130" role="img" aria-label="${t} ${u}"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#214536" stroke-width="14"/><path d="M20 100A80 80 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#c8ff2e" stroke-width="14"/><text x="100" y="88" text-anchor="middle" fill="#f0f7ee" font-family="Unbounded,sans-serif" font-weight="600" font-size="27">${t}</text><text x="100" y="125" text-anchor="middle" fill="#a6bfb1" font-size="13">${u}</text></svg>`};
-$('phy').innerHTML=[[gauge(q.b.cap/100,q.b.cap+' %','времени в лимите 200 Вт'),'Не хватает ватт',`Карта почти всё время упирается в лимит мощности. До анлока было ${q.a.cap} %.`],[gauge(q.b.mhz/2100,f(q.b.mhz,0),'МГц в среднем, предел 2100'),'Частота чуть ниже',`Было ${f(q.a.mhz,0)} МГц, стало ${f(q.b.mhz,0)}: те же ватты делятся на большее число блоков.`],[gauge(q.b.t/100,q.b.t+' °C','максимум на шкале до 100'),'Перегрева нет',`До анлока было ${q.a.t} °C. Троттлинга по температуре не было ни в одной серии.`]].map(([s,h,p])=>`<div>${s}<h3>${h}</h3><p>${p}</p></div>`).join('');
-$('clk').innerHTML=`<thead><tr>${['Модель','GPU','МГц','Ватт в среднем','Времени в лимите','Макс. °C'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${D.clk.map(c=>`<tr><td>${c.m}</td><td>${c.g}</td><td>${c.a.mhz} → ${c.b.mhz}</td><td>${c.a.w} → ${c.b.w}</td><td>${c.a.cap} → ${c.b.cap} %</td><td>${c.a.t} → ${c.b.t}</td></tr>`).join('')}</tbody>`;
+const gauge=(p,t,u)=>{const r=80,a=Math.PI*(1-p),x=100+r*Math.cos(a),y=100-r*Math.sin(a);return `<svg viewBox="0 0 200 130" role="img" aria-label="${t} ${u}"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#214536" stroke-width="14"/><path d="M20 100A80 80 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#ff9440" stroke-width="14"/><text x="100" y="88" text-anchor="middle" fill="#f0f7ee" font-family="Unbounded,sans-serif" font-weight="600" font-size="27">${t}</text><text x="100" y="125" text-anchor="middle" fill="#a6bfb1" font-size="13">${u}</text></svg>`};
+$('phy').innerHTML=[[gauge(q.c.cap/100,q.c.cap+' %','времени в лимите 215 Вт'),'Ватт всё ещё впритык',`Без разгона на 200 Вт карта была в лимите ${q.b.cap} % времени.`],[gauge(q.c.mhz/2100,f(q.c.mhz,0),'МГц в среднем, предел 2100'),'Частота выше',`На 56 SM было ${f(q.a.mhz,0)} МГц, с анлоком без разгона ${f(q.b.mhz,0)}.`],[gauge(q.c.t/100,q.c.t+' °C','максимум на шкале до 100'),'Перегрева нет',`Без разгона было ${q.b.t} °C. Троттлинга по температуре не было ни в одной серии.`]].map(([s,h,p])=>`<div>${s}<h3>${h}</h3><p>${p}</p></div>`).join('');
+$('clk').innerHTML=`<thead><tr>${['Модель','GPU','МГц','Ватт в среднем','Времени в лимите','Макс. °C'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${D.clk.map(c=>`<tr><td>${c.m}</td><td>${c.g}</td><td>${c.a.mhz} → ${c.b.mhz} → ${c.c.mhz}</td><td>${c.a.w} → ${c.b.w} → ${c.c.w}</td><td>${c.a.cap} → ${c.b.cap} → ${c.c.cap} %</td><td>${c.a.t} → ${c.b.t} → ${c.c.t}</td></tr>`).join('')}</tbody>`;
 const two=a=>a.map(v=>f(v)).join(' / ');
-$('all').innerHTML=`<thead><tr>${['Модель','Промпт','Чтение, 56 SM','Чтение, 66/68','Разница','Генерация, 56 SM','Генерация, 66/68','Разница'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${D.llm.flatMap((m,i)=>m.rows.map(r=>`<tr><td>${short[i]}</td><td>${r.n}</td>${r.n==='короткий'?'<td>—</td>'.repeat(3):`<td>${two(r.pp[0])}</td><td>${two(r.pp[1])}</td><td class="on">${pc(gn(r.pp))}</td>`}<td>${two(r.tg[0])}</td><td>${two(r.tg[1])}</td><td class="on">${pc(gn(r.tg))}</td></tr>`)).join('')}</tbody>`;
+$('all').innerHTML=`<thead><tr>${['Модель','Промпт','Чтение, 56 SM','66/68 SM','разгон','Итого','Генерация, 56 SM','66/68 SM','разгон','Итого'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${D.llm.flatMap((m,i)=>m.rows.map(r=>`<tr><td>${short[i]}</td><td>${r.n}</td>${r.n==='короткий'?'<td>—</td>'.repeat(4):`<td>${two(r.pp[0])}</td><td>${two(r.pp[1])}</td><td>${two(r.pp[2])}</td><td class="hot">${pc(gn(r.pp))}</td>`}<td>${two(r.tg[0])}</td><td>${two(r.tg[1])}</td><td>${two(r.tg[2])}</td><td class="hot">${pc(gn(r.tg))}</td></tr>`)).join('')}</tbody>`;
 }</script></body></html>

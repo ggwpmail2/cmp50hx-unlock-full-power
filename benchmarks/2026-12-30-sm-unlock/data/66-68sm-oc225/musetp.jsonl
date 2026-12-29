@@ -1,0 +1,8 @@
+{"name": "warm", "run": 1, "prompt": 160, "gen": 8, "ttft": 0.32, "pp": 500.6, "tg": 82.4, "timings": null, "text": "We need to respond in"}
+{"name": "short", "run": 1, "prompt": 179, "gen": 256, "ttft": 0.19, "pp": 953.1, "tg": 47.2, "timings": null, "text": "We need to respond in Russian. Explain in detail how MoE model is structured. Minimum 400 words.\n\nWe need to produce at "}
+{"name": "ctx2050", "run": 1, "prompt": 2406, "gen": 256, "ttft": 3.31, "pp": 725.8, "tg": 43.7, "timings": null, "text": "проект карта эксперт сервер система кэш поток ответ эксперт поток запрос поток проект данные файл файл сервер ответ токе"}
+{"name": "ctx14000", "run": 1, "prompt": 15450, "gen": 256, "ttft": 30.8, "pp": 501.7, "tg": 30.6, "timings": null, "text": "данные решение слой поток очередь поток токен модель система проект кэш кэш токен порт контекст контекст задача очередь "}
+{"name": "warm", "run": 2, "prompt": 160, "gen": 8, "ttft": 0.2, "pp": 803.5, "tg": 82.4, "timings": null, "text": "We need to respond in"}
+{"name": "short", "run": 2, "prompt": 179, "gen": 256, "ttft": 0.18, "pp": 974.1, "tg": 47.2, "timings": null, "text": "We need to respond in Russian. Explain in detail how MoE model is structured. Minimum 400 words. Variant 2. Probably nee"}
+{"name": "ctx2050", "run": 2, "prompt": 2432, "gen": 256, "ttft": 3.33, "pp": 731.2, "tg": 43.6, "timings": null, "text": "очередь решение система ответ поток контекст слой решение карта сервер очередь вопрос порт сервер вопрос проект ответ кэ"}
+{"name": "ctx14000", "run": 2, "prompt": 15405, "gen": 256, "ttft": 30.65, "pp": 502.6, "tg": 30.6, "timings": null, "text": "встреча поток решение память проект встреча кэш очередь сервер модель встреча память очередь данные порт проект порт ток"}
