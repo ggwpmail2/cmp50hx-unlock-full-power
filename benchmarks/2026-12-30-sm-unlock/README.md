@@ -73,4 +73,4 @@
 
 - `data/56sm`, `data/66-68sm` — сырые результаты (`*.jsonl`) и лог `nvidia-smi` с шагом 2 с (`gpu*.csv`).
 - `scripts/suite.sh`, `micro.py`, `llm.py`, `mkcfg.py`, `build-vllm75.sh` — набор тестов, пути заданы под конкретный хост.
-- `scripts/build_report.py` — собирает `index.html` из `data/` и `template.html`.
+- `scripts/build_report.py` — собирает `index.html` из `data/`, `template.html` и `fonts.css` (Unbounded и Golos Text, лицензия OFL).

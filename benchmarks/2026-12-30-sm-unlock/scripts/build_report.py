@@ -37,6 +37,8 @@ data = {"llm": [llm("qwen4", "Qwen4-35B-A3B Compact", "Strata"), llm("swiftnext"
                 llm("musetp", "Muse Glimmer 30B INT4, TP2", "vLLM"), llm("musepp", "Muse Glimmer 30B INT4, PP2", "vLLM")],
         "micro": {"fp32": gpu("fp32_tflops"), "fp16": gpu("fp16_tflops"), "vram": gpu("vram_copy_gbs"), "h2d": gpu("h2d_gbs"), "d2h": gpu("d2h_gbs"),
                   "p2p": [[r["p2p_01_gbs"] for r in s] for s in (ma, mb)]}, "clk": clocks}
-h = open(R + "/scripts/template.html").read().replace("/*DATA*/", json.dumps(data, ensure_ascii=False))
+ttft = lambda d, m, n: [r["ttft"] for r in load(d + m + ".jsonl") if r["name"] == n]
+data["wait"] = [{"n": l, "v": [ttft(A, m, n), ttft(B, m, n)]} for m, n, l in (("qwen4", "ctx45000", "51k"), ("swiftnext", "ctx45000", "51k"), ("musetp", "ctx14000", "15k"), ("musepp", "ctx14000", "15k"))]
+h = open(R + "/scripts/template.html").read().replace("/*FONTS*/", open(R + "/scripts/fonts.css").read()).replace("/*DATA*/", json.dumps(data, ensure_ascii=False))
 open(R + "/index.html", "w").write(h)
 print(json.dumps(clocks, ensure_ascii=False))
