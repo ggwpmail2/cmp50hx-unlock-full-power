@@ -1,0 +1,26 @@
+nvidia-drm.ko: OK
+nvidia.ko: OK
+nvidia-modeset.ko: OK
+nvidia-peermem.ko: OK
+nvidia-uvm.ko: OK
+nvidia-drm.ko: OK
+nvidia.ko: OK
+nvidia-modeset.ko: OK
+nvidia-peermem.ko: OK
+nvidia-uvm.ko: OK
+nvidia-drm.ko: OK
+nvidia.ko: OK
+nvidia-modeset.ko: OK
+nvidia-peermem.ko: OK
+nvidia-uvm.ko: OK
+nvidia-drm.ko: OK
+nvidia.ko: OK
+nvidia-modeset.ko: OK
+nvidia-peermem.ko: OK
+nvidia-uvm.ko: OK
+/lib/modules/7.0.14-25-pve/updates/nvidia-drm.ko
+/lib/modules/7.0.14-25-pve/updates/nvidia-modeset.ko
+/lib/modules/7.0.14-25-pve/updates/nvidia-peermem.ko
+/lib/modules/7.0.14-25-pve/updates/nvidia-uvm.ko
+/lib/modules/7.0.14-25-pve/updates/nvidia.ko
+Verified modules on disk

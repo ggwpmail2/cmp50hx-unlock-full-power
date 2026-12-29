@@ -1,0 +1,42 @@
+../inputs/01-cmp50-stockflow.patch
+patching file src/nvidia/generated/g_kernel_gsp_nvoc.h
+patching file src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c
+patching file src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_booter_tu102.c
+patching file src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_falcon_tu102.c
+patching file src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_tu102.c
+../inputs/02-cmp50-rt-core-count.patch
+patching file src/nvidia/src/kernel/gpu/gr/kernel_graphics.c
+../inputs/03-cmp50-rebar.patch
+patching file kernel-open/nvidia/nv-pci.c
+../inputs/04-cmp50-pcie-gen2.patch
+patching file kernel-open/nvidia/nv.c
+../inputs/05-rtx2080ti-rebar.patch
+patching file kernel-open/nvidia/nv-pci.c
+Hunk #1 succeeded at 476 (offset 136 lines).
+Hunk #2 succeeded at 2319 with fuzz 2 (offset 141 lines).
+../inputs/06-aikitoria-p2p.patch
+patching file kernel-open/nvidia/nv-reg.h
+patching file src/nvidia/generated/g_kern_bus_nvoc.c
+patching file src/nvidia/src/kernel/gpu/bif/kernel_bif.c
+patching file src/nvidia/src/kernel/gpu/bus/arch/pascal/kern_bus_gp100.c
+patching file src/nvidia/src/kernel/mem_mgr/io_vaspace.c
+patching file src/nvidia/src/kernel/rmapi/nv_gpu_ops.c
+../inputs/07-turing-p2p.patch
+patching file src/nvidia/generated/g_kern_bus_nvoc.c
+patching file src/nvidia/generated/g_virt_mem_allocator_nvoc.c
+patching file src/nvidia/src/kernel/gpu/bus/arch/turing/kern_bus_tu102.c
+patching file src/nvidia/src/kernel/platform/p2p/p2p_caps.c
+../inputs/08-cmp50-driver-profiling.patch
+patching file src/nvidia/src/kernel/gpu/gpu.c
+Hunk #1 succeeded at 912 with fuzz 1.
+../inputs/09-cmp50-mailbox-high-address.patch
+patching file src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_booter_tu102.c
+../inputs/common.patch
+patching file kernel-open/nvidia/os-interface.c
+Hunk #2 succeeded at 771 with fuzz 1.
+patching file kernel-open/nvidia/linux_nvswitch.c
+patching file kernel-open/nvidia-uvm/uvm_pmm_gpu.c
+patching file kernel-open/nvidia-modeset/nvidia-modeset-linux.c
+../inputs/10-cmp50-x99-early-gen2.patch
+patching file kernel-open/nvidia/nv.c
+patching file src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_tu102.c

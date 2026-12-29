@@ -1,0 +1,28 @@
+checking file kernel-open/nvidia/nv.c
+checking file src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_tu102.c
+checking file kernel-open/nvidia/nv.c
+checking file src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_tu102.c
+22 patched targets checked, differences vs no01: ['nv.c', 'kernel_gsp_tu102.c']
+nvidia 610.43.03 7.0.14-25-pve SMP preempt mod_unload modversions 
+nvidia-drm 610.43.03 7.0.14-25-pve SMP preempt mod_unload modversions 
+nvidia-modeset 610.43.03 7.0.14-25-pve SMP preempt mod_unload modversions 
+nvidia-uvm 610.43.03 7.0.14-25-pve SMP preempt mod_unload modversions 
+nvidia-peermem 610.43.03 7.0.14-25-pve SMP preempt mod_unload modversions 
+CMP50_STOCKFLOW_EFI_V1 present
+CMP50_GSP_READY_EFI_V1 present
+CMP50_REBAR present
+CMP50_GEN2 present
+CMP50_PCIE_DIAG_V1 present
+P2P present
+00000000001b5c20 T kbusCreateP2PMappingForBar1P2P_GH100
+0000000000370a50 t _kp2pCapsGetStatusOverPcieBar1.constprop.0
+00000000000036f0 T nv_cmp50hx_early_gen2_retrain
+00000000002647d0 t s_cmp50ApplyGen2Policy
+cmp50_rebar_size:CMP 50HX BAR1 selector (0=off, 1..9=128MiB..32GiB) (uint)
+cmp50_gen2_adopt:CMP 50HX: adopt the Gen2 capability from the driver (0=leave it to the boot service) (uint)
+    Build ID: d7cc791a8762ee82c33520afbe414b9f16201313
+6e8767a375630dc0979a6175a09ec5664b51291b24fd13e290b2cb61827cb10d  nvidia-drm.ko
+6de501941a467705b37a46ef0eae9e2837a07918a10f72da8ea49e13940a7102  nvidia.ko
+462099738ed609cca6d7065e665f703cd2462a3cb66a988bccf08629ae612d7a  nvidia-modeset.ko
+93db9e1d3049762032b6783efbce39a026bdf4e4f9acad59a29e3c12d78ced8f  nvidia-peermem.ko
+e607dc33326b889be6c3e55f02f15caf32e1834a2684c3769c74474a1f4e18be  nvidia-uvm.ko

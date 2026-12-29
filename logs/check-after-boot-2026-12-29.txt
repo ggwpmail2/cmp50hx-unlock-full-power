@@ -1,0 +1,62 @@
+Tue Dec 29 11:38:21 PM +08 2026
+ 23:38:21 up 0 min,  1 user,  load average: 0.37, 0.14, 0.05
+===CHECK
+Boot ID 748f4e32-e392-42dd-95bb-5f21a74fd020
+BootCurrent 0003
+nvidia-drm.ko: OK
+nvidia.ko: OK
+nvidia-modeset.ko: OK
+nvidia-peermem.ko: OK
+nvidia-uvm.ko: OK
+pci.bus_id, name, driver_version, pcie.link.gen.current, pcie.link.gen.max
+00000000:03:00.0, NVIDIA CMP 50HX, 610.43.03, 2, 2
+00000000:04:00.0, NVIDIA CMP 50HX, 610.43.03, 2, 2
+nvidia_drm build_id=fd035e8d91ecc71a86f7802aeeb38ce52ba72a82 expected=fd035e8d91ecc71a86f7802aeeb38ce52ba72a82
+nvidia build_id=d7cc791a8762ee82c33520afbe414b9f16201313 expected=d7cc791a8762ee82c33520afbe414b9f16201313
+nvidia_modeset build_id=d1a645a422c999c528fe96368be4b684efe0d3dc expected=d1a645a422c999c528fe96368be4b684efe0d3dc
+nvidia_peermem not loaded
+nvidia_uvm build_id=87db0ce9063c98e7f428f69ed3b4180545cf9788 expected=87db0ce9063c98e7f428f69ed3b4180545cf9788
+CUDA devices 2
+0000:04:00.0 SM 68
+0000:03:00.0 SM 66
+P2P 0->1 = 1
+P2P 1->0 = 1
+0000:03:00.0
+	Region 1: Memory at 380800000000 (64-bit, prefetchable) [size=32G]
+		LnkCap:	Port #0, Speed 5GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <512ns, L1 <4us
+		LnkSta:	Speed 5GT/s, Width x16
+		BAR 1: current size: 32GB, supported: 64MB 128MB 256MB 512MB 1GB 2GB 4GB 8GB 16GB 32GB
+0000:04:00.0
+	Region 1: Memory at 381800000000 (64-bit, prefetchable) [size=32G]
+		LnkCap:	Port #0, Speed 5GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <512ns, L1 <4us
+		LnkSta:	Speed 5GT/s, Width x16
+		BAR 1: current size: 32GB, supported: 64MB 128MB 256MB 512MB 1GB 2GB 4GB 8GB 16GB 32GB
+NVRM: GPU0 s_cmp50EfiProfile: CMP50_STOCKFLOW_EFI_V1: native_boot=1 preos_hint=1 FECS=ffffffff SS0=88888888 SS1=00000008 CAP=00453d01
+NVRM: GPU0 s_cmp50ApplyGen2Policy: CMP50_GEN2: POLICY_PASS phase=post-booter CAP=00453d02 CAP2=00000006 STAT=11010042 XP3G=00000000/00000001/16480000/00000004 VSEC=00000801/00000001 PRIV=20342d00 LC2=00000002 CFG=80085800 PL=00340036
+NVRM: GPU1 s_cmp50EfiProfile: CMP50_STOCKFLOW_EFI_V1: native_boot=1 preos_hint=1 FECS=ffffffff SS0=88888888 SS1=00000008 CAP=00453d01
+NVRM: GPU 0000:03:00.0: CMP50_GEN2: EARLY_RETRAIN_FAIL cap=00453d02 up_lnksta=3101 ms=201
+NVRM: GPU0 kgspBootstrap_TU102: CMP50_GEN2: POST_EARLY_RETRAIN CAP=00453d02 LC2=00000002 STAT=11010042 PL=00240036
+NVRM: GPU1 s_cmp50ApplyGen2Policy: CMP50_GEN2: POLICY_PASS phase=post-booter CAP=00453d02 CAP2=00000006 STAT=11010042 XP3G=00000000/00000001/16480000/00000004 VSEC=00000801/00000001 PRIV=20342d00 LC2=00000002 CFG=80085800 PL=00340036
+NVRM: GPU 0000:04:00.0: CMP50_GEN2: EARLY_RETRAIN_FAIL cap=00453d02 up_lnksta=3101 ms=201
+NVRM: GPU1 kgspBootstrap_TU102: CMP50_GEN2: POST_EARLY_RETRAIN CAP=00453d02 LC2=00000002 STAT=11010042 PL=00240036
+NVRM: GPU0 s_cmp50ApplyGen2Policy: CMP50_GEN2: ALREADY_GEN2 phase=gsp-ready CAP=00453d02 LC2=00000002 (not re-kicking)
+NVRM: GPU0 kgspBootstrap_TU102: CMP50_GSP_READY_EFI_V1: CAP=00453d02 LC2=00000002 SS0=88888888 SS1=00000008
+NVRM: GPU1 s_cmp50ApplyGen2Policy: CMP50_GEN2: ALREADY_GEN2 phase=gsp-ready CAP=00453d02 LC2=00000002 (not re-kicking)
+NVRM: GPU1 kgspBootstrap_TU102: CMP50_GSP_READY_EFI_V1: CAP=00453d02 LC2=00000002 SS0=88888888 SS1=00000008
+NVRM: GPU 0000:03:00.0: CMP50_GEN2: ALREADY_GEN2 at open cap=00453d02; skipping adopt kicks
+NVRM: GPU 0000:03:00.0: CMP50_GEN2: ADOPT_PASS mode=normal cap=00453d02 tries=0
+NVRM: GPU 0000:04:00.0: CMP50_GEN2: ALREADY_GEN2 at open cap=00453d02; skipping adopt kicks
+NVRM: GPU 0000:04:00.0: CMP50_GEN2: ADOPT_PASS mode=normal cap=00453d02 tries=0
+NVRM: GPU 0000:03:00.0: CMP50_GEN2: RETRAIN_FAIL status=1101 ret=0
+NVRM: GPU 0000:04:00.0: CMP50_GEN2: RETRAIN_FAIL status=1101 ret=0
+cmp50hx-gen2: 0000:04:00.0: retrain fired, link still at Gen1 < Gen2 (will retry)
+cmp50hx-gen2: 0000:03:00.0: card unlocked (TLS=2), firing retrain via 0000:00:02.0 (link now Gen1)
+cmp50hx-gen2: 0000:03:00.0: REASSERTED PL=00240036 CFG=80085800 MISC1=e0b42d00
+cmp50hx-gen2: 0000:03:00.0: PASS, link at 5.0 GT/s PCIe
+cmp50hx-gen2: 0000:04:00.0: card unlocked (TLS=2), firing retrain via 0000:00:03.0 (link now Gen1)
+cmp50hx-gen2: 0000:04:00.0: REASSERTED PL=00240036 CFG=80085800 MISC1=e0b42d00
+cmp50hx-gen2: 0000:04:00.0: PASS, link at 5.0 GT/s PCIe
+cmp50hx-gen2: all CMP 50HX cards at their target generation
+cmp50hx-gen2.service: Deactivated successfully.
+Finished cmp50hx-gen2.service - CMP 50HX PCIe Gen2 unlock and auto-retrain (direct BAR0 policy).
+Check exit=0

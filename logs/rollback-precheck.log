@@ -1,0 +1,15 @@
+nvidia-drm.ko: OK
+nvidia.ko: OK
+nvidia-modeset.ko: OK
+nvidia-peermem.ko: OK
+nvidia-uvm.ko: OK
+nvidia-drm.ko: OK
+nvidia.ko: OK
+nvidia-modeset.ko: OK
+nvidia-peermem.ko: OK
+nvidia-uvm.ko: OK
+nvidia-drm.ko: OK
+nvidia.ko: OK
+nvidia-modeset.ko: OK
+nvidia-peermem.ko: OK
+nvidia-uvm.ko: OK
