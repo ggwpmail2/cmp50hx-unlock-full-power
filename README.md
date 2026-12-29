@@ -41,6 +41,7 @@ Gen2 x16, ReBAR 32G и P2P во всех сериях, каждый тест п�
   - `01-efi-native-gen2.patch` — только GSP-часть (требует часть 10 в `nv.c`, не накладывать поверх первого).
 - `patches/upstream/` — исходные патчи `xrip/cmp50hx-unlock` (`01-cmp50-stockflow.patch` … `09-cmp50-mailbox-high-address.patch`),
   `common` и `build.sh` — для воспроизводимости сборки.
+- `tuning/` — [профиль разгона](tuning/) 215 W: конфиг `cmp-tune`, служба автозапуска, установка и откат.
 - `scripts/` — `check.sh` (проверка после загрузки), `switch.sh` (откат на no01), `build.sh`, `native.py`,
   `validate.sh`, `verify-source.py`, `modules.sha256`, `no01.sha256`.
 - `logs/` — логи сборки/установки/проверки и вывод `check.sh` после тестовой загрузки.

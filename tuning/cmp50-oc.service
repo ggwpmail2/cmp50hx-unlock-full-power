@@ -1,0 +1,16 @@
+[Unit]
+Description=CMP 50HX overclock and undervolt profile, 215 W
+After=nvidia-persistenced.service p102-power-limit.service
+Wants=nvidia-persistenced.service
+PartOf=p102-power-limit.service
+Before=pve-guests.service lxc.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/cmp-tune --no-sync-governor apply sm68oc215
+ExecStop=/usr/local/bin/cmp-tune --no-sync-governor reset
+ExecStopPost=/usr/bin/nvidia-smi -pl 200
+
+[Install]
+WantedBy=multi-user.target
