@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP 50HX до и после анлока</title>
+<meta name="claude:search" content="Инфографика с бенчмарком двух видеокарт CMP 50HX: 56 активных SM против 66 и 68 после разблокировки. Схема кристалла, полосы скорости LLM (prefill и генерация), микротесты CUDA, частоты и таблица всех прогонов. Отчёт о тестах GPU, сравнение до и после.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--soft:light-dark(#55554f,#b9b9b1);--plane:light-dark(#e4e4e0,#272725);--base:light-dark(#6f6f69,#8d8d86);--off:light-dark(#a9a9a3,#55554f);--gain:#ffe600;--edge:light-dark(#111,#ffe600);--rule:light-dark(#cfcfca,#3b3b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.plane{background:var(--plane)}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:500;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.1;font-weight:500;letter-spacing:-.015em;margin:0 auto 10px;text-wrap:balance}
+#pp,#tg{margin-top:12px}h3{font-size:19px;font-weight:700;margin:0;line-height:1.25}
+p{margin:0 0 14px;max-width:66ch}.band>p{margin-bottom:30px}.band>p,.soft{color:var(--soft)}small{font-size:14px;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px;margin-top:30px}
+.nums b{display:block;font-size:clamp(21px,2.1vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}.nums span{font-size:14px;line-height:1.35;display:block;color:var(--soft)}
+.dies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.die{background:var(--bg);padding:clamp(10px,1.4vw,20px)}
+.die header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.sm i{aspect-ratio:1.45;background:var(--base)}.sm i.g{background:var(--gain);box-shadow:inset 0 0 0 1.5px var(--edge)}.sm i.o{background:none;box-shadow:inset 0 0 0 1px var(--off)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px}.key span{display:flex;align-items:center;gap:7px}.key i{width:18px;height:12px;background:var(--base);flex:none}.key .g{background:var(--gain);box-shadow:inset 0 0 0 1.5px var(--edge)}.key .o{background:none;box-shadow:inset 0 0 0 1px var(--off)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+.model{border-top:1px solid var(--rule);padding:18px 0 22px}.model header{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.r{display:grid;grid-template-columns:72px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:5px 0;outline-offset:2px}
+.r>span{font-size:14px;color:var(--soft)}.r>b{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.t{display:flex;align-items:center;gap:8px}.bar{display:flex;gap:2px;height:20px;flex:none}.bar i{background:var(--base);height:100%}.bar i+i{background:var(--gain);box-shadow:inset 0 0 0 1.5px var(--edge);border-radius:0 4px 4px 0}.bar i:only-child{border-radius:0 4px 4px 0}
+.t em{font-style:normal;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r:hover .bar,.r:focus-visible .bar{filter:brightness(1.12)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule);padding-top:20px}.facts b{display:block;font-size:22px;font-weight:500;line-height:1.2}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.why b.n{display:block;font-size:clamp(32px,4vw,48px);font-weight:500;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+ul{margin:0;padding-left:20px;max-width:none}li{margin-bottom:10px;max-width:68ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}th{font-weight:700}th:first-child,td:first-child{text-align:left}
+details{margin-top:28px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}summary::before{content:"+";font-size:24px;margin-right:10px;font-weight:400}details[open] summary::before{content:"–"}
+:focus-visible{outline:2px solid var(--ink)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;font-size:14px;line-height:1.4;max-width:280px;white-space:pre-line;visibility:hidden}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.r{grid-template-columns:62px minmax(0,1fr) 48px;gap:6px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:var(--bg)}th,td{padding:7px}}
+</style></head><body>
+<section class="band plane"><div class="hero">
+<div><h1>22 спящих SM разбудили. LLM читает промпты до 16&nbsp;% быстрее</h1>
+<p>Две майнинговые CMP 50HX на чипе TU102: было по 56 активных блоков SM, после анлока стало 66 и 68. PCIe, доступ к памяти и лимит мощности в обеих сериях одинаковые.</p>
+<div class="nums" id="nums"></div></div>
+<div><div class="dies" id="dies"></div>
+<div class="key"><span><i></i>работали и до анлока</span><span><i class="g"></i>включил анлок</span><span><i class="o"></i>остались выключены</span></div>
+<small>Схема: в полном TU102 72 SM. Расположение блоков условное.</small></div>
+</div></section>
+
+<section class="band"><h2>Быстрее всего выросло чтение длинных промптов</h2>
+<p>Скорость в токенах в секунду, среднее двух прогонов. Серое — 56 SM, жёлтое — прибавка от анлока. Справа от полосы итоговая скорость.</p>
+<div class="two"><div><h3>Чтение промпта (prefill)</h3><div id="pp"></div></div><div><h3>Генерация ответа</h3><div id="tg"></div></div></div>
+</section>
+
+<section class="band plane"><h2>Чистые вычисления выросли на 9–12&nbsp;%, шины не изменились</h2>
+<p>Микротесты CUDA: умножение матриц 6144×6144 и копирование блоков по 256 МБ.</p>
+<div class="two" id="micro"></div></section>
+
+<section class="band"><h2>Почему не +20&nbsp;%, хотя SM стало на 20&nbsp;% больше</h2>
+<p>Вот что видно по замерам. Вклад каждой причины отдельно не измеряли.</p>
+<div class="why">
+<div><b class="n">200 Вт</b><h3>Карты упираются в лимит мощности</h3><p class="soft" id="w1"></p></div>
+<div><b class="n" id="w2n"></b><h3>Частота немного просела</h3><p class="soft" id="w2"></p></div>
+<div><b class="n">490 ГБ/с</b><h3>Память быстрее не стала</h3><p class="soft">До анлока было около 497 ГБ/с. Работа, которая ждёт видеопамять, от новых SM не ускоряется.</p></div>
+</div>
+<details><summary>Частоты, мощность и температура по моделям</summary><div class="scroll"><table id="clk"></table></div><small>Только отсчёты с загрузкой GPU от 80 %, шаг 2 с. Троттлинга по температуре не было.</small></details></section>
+
+<section class="band plane"><h2>Как сравнивали</h2>
+<p>В обеих сериях одни и те же бинарники, промпты и разбиение слоёв.</p>
+<div class="facts"><div><b>2× CMP 50HX</b><small>20 ГБ каждая, TU102</small></div><div><b>PCIe Gen2 x16</b><small>5 GT/s на обеих картах</small></div><div><b>ReBAR 32 ГБ и P2P</b><small>включены до и после</small></div><div><b>2 прогона</b><small>каждого теста, 256 токенов ответа</small></div></div>
+<br><ul>
+<li>«До» снято на стандартном анлоке <a href="https://github.com/xrip/cmp50hx-unlock">xrip/cmp50hx-unlock</a>, «после» на варианте efi-native. Версия драйвера одна, 610.43.03, но сборки разные.</li>
+<li>У Swift Next скорость генерации между прогонами отличалась до 11 %, поэтому её прибавка примерная.</li>
+<li>Qwen4 и Swift Next работают на Strata v0.2.42, Muse Glimmer на vLLM 0.32. Оба движка собраны под sm_75.</li>
+<li>TP2 делит между картами каждый слой, PP2 отдаёт каждой карте свою часть слоёв.</li>
+</ul></section>
+
+<section class="band"><h2>Все прогоны</h2>
+<p>Токены в секунду, прогон 1 / прогон 2.</p>
+<div class="scroll"><table id="all"></table></div>
+<br><p>Сырые логи, скрипты тестов и сам анлок: <a href="https://github.com/ggwpmail2/cmp50hx-unlock-full-power">ggwpmail2/cmp50hx-unlock-full-power</a>. Тесты от 29–30 декабря 2026.</p></section>
+<div id="tip" role="status"></div>
+<script>{
+const D=/*DATA*/;
+const $=i=>document.getElementById(i),avg=a=>(a[0]+a[1])/2,gain=(a,b)=>(avg(b)/avg(a)-1)*100,
+pct=x=>(Math.round(x)>0?'+':Math.round(x)<0?'−':'')+Math.abs(Math.round(x))+' %',
+f=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}),
+dg=x=>x>=100?0:1;
+const all=D.llm.flatMap(m=>m.rows),pps=all.filter(r=>r.n!=='короткий').map(r=>gain(...r.pp)),tgs=all.map(r=>gain(...r.tg));
+$('nums').innerHTML=[['112 → 134','активных SM на двух картах'],['до '+pct(Math.max(...pps)),'чтение промпта от 2,4k токенов'],['до '+pct(Math.max(...tgs)),'генерация ответа']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('dies').innerHTML=[['GPU0',66],['GPU1',68]].map(([n,k])=>`<div class="die"><header><h3>${n}</h3><span>56 → <b>${k} SM</b></span></header><div class="sm" role="img" aria-label="${n}: 56 SM до анлока, ${k} после, ${72-k} выключены">${Array.from({length:72},(_,i)=>`<i class="${i<56?'':i<k?'g':'o'}"></i>`).join('')}</div></div>`).join('');
+const row=(n,a,b,max,u)=>{const x=avg(a),y=avg(b),g=gain(a,b),w=v=>v/max*100;const flat=Math.abs(g)<1.5;
+return `<div class="r" tabindex="0" data-t="${n}\nДо: ${a.map(v=>f(v,dg(v))).join(' / ')} ${u}\nПосле: ${b.map(v=>f(v,dg(v))).join(' / ')} ${u}"><span>${n}</span><div class="t"><div class="bar" style="width:calc((100% - 62px)*${Math.max(x,y)/max})"><i style="flex:${Math.min(x,y)}"></i>${flat||y<x?'':`<i style="flex:${y-x}"></i>`}</div><em>${f(y,dg(y))}</em></div><b>${pct(g)}</b></div>`};
+for(const k of['pp','tg']){const use=m=>m.rows.filter(r=>k==='tg'||r.n!=='короткий');const max=Math.max(...D.llm.flatMap(m=>use(m).map(r=>avg(r[k][1]))));
+$(k).innerHTML=D.llm.map(m=>`<div class="model"><header><h3>${m.name}</h3><small>${m.eng}</small></header>${use(m).map(r=>row(r.n,...r[k],max,'t/s')).join('')}</div>`).join('')}
+const grp=(t,u,rows)=>{const max=Math.max(...rows.map(r=>avg(r[2])));return `<div class="model"><header><h3>${t}</h3><small>${u}</small></header>${rows.map(r=>row(...r,max,u)).join('')}</div>`};
+const M=D.micro;
+$('micro').innerHTML=`<div>${grp('FP32','TFLOPS',[['GPU0',...M.fp32[0]],['GPU1',...M.fp32[1]]])}${grp('FP16','TFLOPS',[['GPU0',...M.fp16[0]],['GPU1',...M.fp16[1]]])}</div><div>${grp('Видеопамять','ГБ/с',[['GPU0',...M.vram[0]],['GPU1',...M.vram[1]]])}${grp('PCIe и P2P','ГБ/с',[['к карте',...M.h2d[0]],['от карты',...M.d2h[0]],['P2P',...M.p2p]])}</div>`;
+const q=D.clk.find(c=>c.m==='Qwen4');
+$('w1').textContent=`На Qwen4 карта была в лимите ${q.a.cap} % времени до анлока и ${q.b.cap} % после. Средняя мощность почти не изменилась: ${q.a.w} и ${q.b.w} Вт.`;
+$('w2n').textContent=pct((q.b.mhz/q.a.mhz-1)*100);
+$('w2').textContent=`На Qwen4 средняя частота упала с ${q.a.mhz} до ${q.b.mhz} МГц: те же ватты делятся на большее число блоков.`;
+$('clk').innerHTML=`<thead><tr><th>Модель</th><th>GPU</th><th>МГц до</th><th>МГц после</th><th>Вт до</th><th>Вт после</th><th>В лимите до</th><th>В лимите после</th><th>Макс. °C до</th><th>Макс. °C после</th></tr></thead><tbody>${D.clk.map(c=>`<tr><td>${c.m}</td><td>${c.g}</td><td>${c.a.mhz}</td><td>${c.b.mhz}</td><td>${c.a.w}</td><td>${c.b.w}</td><td>${c.a.cap} %</td><td>${c.b.cap} %</td><td>${c.a.t}</td><td>${c.b.t}</td></tr>`).join('')}</tbody>`;
+const two=a=>a.map(v=>f(v,dg(v))).join(' / ');
+$('all').innerHTML=`<thead><tr><th>Модель</th><th>Промпт</th><th>Prefill, 56 SM</th><th>Prefill, 66/68 SM</th><th>Разница</th><th>Генерация, 56 SM</th><th>Генерация, 66/68 SM</th><th>Разница</th></tr></thead><tbody>${D.llm.flatMap(m=>m.rows.map(r=>`<tr><td>${m.name}</td><td>${r.n}</td>${r.n==='короткий'?'<td>—</td><td>—</td><td>—</td>':`<td>${two(r.pp[0])}</td><td>${two(r.pp[1])}</td><td>${pct(gain(...r.pp))}</td>`}<td>${two(r.tg[0])}</td><td>${two(r.tg[1])}</td><td>${pct(gain(...r.tg))}</td></tr>`)).join('')}</tbody>`;
+const tip=$('tip'),show=(e,x,y)=>{tip.textContent=e.dataset.t;tip.style.visibility='visible';tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,Math.min(y+16,innerHeight-tip.offsetHeight-8))+'px'},hide=()=>tip.style.visibility='hidden';
+document.addEventListener('pointermove',e=>{const r=e.target.closest?.('.r');r?show(r,e.clientX,e.clientY):hide()});
+document.addEventListener('focusin',e=>{const r=e.target.closest('.r');if(r&&r.matches(':focus-visible')){const b=r.getBoundingClientRect();show(r,b.left+60,b.bottom-10)}});
+document.addEventListener('focusout',hide);addEventListener('scroll',hide,{passive:true});
+}</script></body></html>

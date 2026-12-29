@@ -1,0 +1,14 @@
+15:47:09 done
+15:47:18 start qwen4
+15:52:51 qwen4 ready=1 after 333s
+15:53:20 start swiftnext
+16:05:16 start qwen4
+16:05:26 qwen4 ready=1 after 10s
+16:07:24 start swiftnext
+16:08:37 swiftnext ready=1 after 73s
+16:10:41 done
+16:33:33 start musetp
+16:36:47 musetp ready=1 after 194s
+16:38:44 start musepp
+16:40:03 musepp ready=1 after 79s
+16:42:10 done
