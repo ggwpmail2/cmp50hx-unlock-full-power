@@ -5,8 +5,8 @@ SM/TPC через pre-OS `nv-uefi-unlocker` + патченный драйвер 
 
 **Страницы с результатами**
 
-- [LLM на двух CMP 50HX](https://ggwpmail2.github.io/cmp50hx-llm-bench/): движки и кванты для Qwen4, Qwen3.8-27B и Muse Glimmer, с отдельным разделом по PCIe 3.0. Репозиторий: [cmp50hx-llm-bench](https://github.com/ggwpmail2/cmp50hx-llm-bench).
 - [Что дают разблокировка SM и разгон](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/): 56 SM против 66/68 SM на Gen2.
+- [LLM на двух CMP 50HX](https://ggwpmail2.github.io/cmp50hx-llm-bench/): движки и кванты для Qwen4, Qwen3.8-27B и Muse Glimmer, с отдельным разделом по PCIe 3.0. Репозиторий: [cmp50hx-llm-bench](https://github.com/ggwpmail2/cmp50hx-llm-bench).
 
 SM проверены на живой системе 2026-12-29, Gen3 — 2027-01-01:
 
