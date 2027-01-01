@@ -1,0 +1,14 @@
+[Unit]
+Description=CMP 50HX PCIe Gen3 training with Gen2 fallback
+Conflicts=cmp50hx-gen2.service
+After=nvidia-persistenced.service p102-power-limit.service
+Wants=nvidia-persistenced.service
+Before=cmp50-oc.service pve-guests.service lxc.service
+
+[Service]
+Type=oneshot
+ExecStart=/root/cmp50-gen3-v1/boot-train.sh
+TimeoutStartSec=8min
+
+[Install]
+WantedBy=multi-user.target

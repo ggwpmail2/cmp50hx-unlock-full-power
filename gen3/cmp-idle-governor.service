@@ -1,0 +1,7 @@
+[Unit]
+Description=CMP idle P-state governor, used only while PCIe links are trained
+After=systemd-modules-load.service
+
+[Service]
+Type=simple
+ExecStart=/root/cmp50-gen3-v1/bin/cmp-governor
