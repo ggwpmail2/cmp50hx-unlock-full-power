@@ -5,8 +5,8 @@ SM/TPC через pre-OS `nv-uefi-unlocker` + патченный драйвер 
 
 **Страницы с результатами**
 
-- [Что дают разблокировка SM и разгон](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/): 56 SM против 66/68 SM на Gen2.
-- [LLM на двух CMP 50HX](https://ggwpmail2.github.io/cmp50hx-llm-bench/): движки и кванты для Qwen4, Qwen3.8-27B и Muse Glimmer, с отдельным разделом по PCIe 3.0. Репозиторий: [cmp50hx-llm-bench](https://github.com/ggwpmail2/cmp50hx-llm-bench).
+- [Что дают разблокировка SM и разгон](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/): 56 SM против 66/68 SM, разгон и [переход на PCIe 3.0](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/#pcie3).
+- [LLM на двух CMP 50HX](https://ggwpmail2.github.io/cmp50hx-llm-bench/): движки и кванты для Qwen4, Qwen3.8-27B и Muse Glimmer, с переключателем PCIe 2.0 / 3.0. Репозиторий: [cmp50hx-llm-bench](https://github.com/ggwpmail2/cmp50hx-llm-bench).
 
 SM проверены на живой системе 2026-12-29, Gen3 — 2027-01-01:
 
@@ -34,7 +34,7 @@ SM проверены на живой системе 2026-12-29, Gen3 — 2027-0
 | -------------------------------------- | ---------------------- | ----------- | ----- |
 | Muse Glimmer INT4, weicj, две карты    | +26–32 %               | +18 %       | +24 % |
 | Qwen3.8-27B INT4, HyperQwen, две карты | +18–23 %               | +13 %       | +5 %  |
-| Qwen4 Q4_K_M, NInfer, две карты        | 0–3 %                  | +3 %        | +4 %  |
+| Qwen4 Q4_K_M, NInfer, две карты        | 0–3 %                  | +3 %        | +5 %  |
 | Muse Glimmer STQ, NInfer, одна карта   | 0–1 %                  | 0 %         | −3 %  |
 
 Сильнее всего выигрывают модели на vLLM, где карты обмениваются данными на каждом слое (tensor parallel).

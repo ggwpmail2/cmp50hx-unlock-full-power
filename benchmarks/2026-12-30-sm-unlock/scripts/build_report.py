@@ -42,6 +42,7 @@ data["wait"] = [{"n": l, "v": [ttft(d, m, n) for d in (A, B, C)]} for m, n, l in
 avg = lambda d, m, n, k: mean(r[k] for r in load(d + m + ".jsonl") if r["name"] == n)
 pairs = [(m, r["name"], k) for m in ("qwen4", "swiftnext", "musetp", "musepp") for r in load(C + m + ".jsonl") if r["run"] == 1 and r["name"] != "warm" for k in ("pp", "tg") if (k, r["name"]) != ("pp", "short")]
 data["p225"] = round(-100 * mean(avg(C, m, n, k) / avg(P, m, n, k) - 1 for m, n, k in pairs), 1)
+data["g3"] = json.load(open(R + "/data/pcie3.json"))
 h = open(R + "/scripts/template.html").read().replace("/*FONTS*/", open(R + "/scripts/fonts.css").read()).replace("/*DATA*/", json.dumps(data, ensure_ascii=False))
 open(R + "/index.html", "w").write(h)
 print(json.dumps(clocks, ensure_ascii=False))
