@@ -5,8 +5,8 @@ SM/TPC через pre-OS `nv-uefi-unlocker` + патченный драйвер 
 
 **Страницы с результатами**
 
-- [Что дают разблокировка SM и разгон](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/): 56 SM против 66/68 SM, разгон и [переход на PCIe 3.0](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/#pcie3).
-- [LLM на двух CMP 50HX](https://ggwpmail2.github.io/cmp50hx-llm-bench/): движки и кванты для Qwen4, Qwen3.8-27B и Muse Glimmer, с переключателем PCIe 2.0 / 3.0. Репозиторий: [cmp50hx-llm-bench](https://github.com/ggwpmail2/cmp50hx-llm-bench).
+- [Что дают разблокировка SM и разгон](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/): 56 SM против 66/68 SM и разгон, отдельная вкладка про [PCIe 3.0](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/#pcie3).
+- [LLM на двух CMP 50HX](https://ggwpmail2.github.io/cmp50hx-llm-bench/): движки и кванты для Qwen4, Qwen3.8-27B и Muse Glimmer, отдельная вкладка про [PCIe 3.0](https://ggwpmail2.github.io/cmp50hx-llm-bench/#pcie3). Репозиторий: [cmp50hx-llm-bench](https://github.com/ggwpmail2/cmp50hx-llm-bench).
 
 SM проверены на живой системе 2026-12-29, Gen3 — 2027-01-01:
 
@@ -38,7 +38,7 @@ SM проверены на живой системе 2026-12-29, Gen3 — 2027-0
 | Muse Glimmer STQ, NInfer, одна карта   | 0–1 %                  | 0 %         | −3 %  |
 
 Сильнее всего выигрывают модели на vLLM, где карты обмениваются данными на каждом слое (tensor parallel).
-Графики: [Muse](https://ggwpmail2.github.io/cmp50hx-llm-bench/#muse/pcie3), [Qwen3.8-27B](https://ggwpmail2.github.io/cmp50hx-llm-bench/#swift27/pcie3), [Qwen4](https://ggwpmail2.github.io/cmp50hx-llm-bench/#qwen4/pcie3).
+Графики: [вкладка PCIe 3.0](https://ggwpmail2.github.io/cmp50hx-llm-bench/#pcie3).
 
 Основа — патчи и Gen3-тренер из [xrip/cmp50hx-unlock](https://github.com/xrip/cmp50hx-unlock), коммит `c44d865`. Наше — связка с EFI-анлоком, установка с откатом и проверки. Всё лежит в [`gen3/`](gen3/).
 

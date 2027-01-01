@@ -15,7 +15,7 @@
 
 Бинарники движков, промпты и разбиение слоёв одинаковые. В ячейках прогон 1 / прогон 2.
 
-1 января 2027 карты перевели на PCIe 3.0 x16. Замеры шины и моделей лежат в `data/pcie3.json`, на странице им отведён [свой раздел](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/#pcie3). Таблицы ниже сняты на PCIe 2.0.
+1 января 2027 карты перевели на PCIe 3.0 x16. Эти замеры стоят отдельно: [вкладка PCIe 3.0](https://ggwpmail2.github.io/cmp50hx-unlock-full-power/benchmarks/2026-12-30-sm-unlock/#pcie3), данные в `data/pcie3.json`. Всё ниже снято на PCIe 2.0.
 
 ## Микротесты
 
