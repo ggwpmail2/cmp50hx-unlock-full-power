@@ -43,6 +43,19 @@ avg = lambda d, m, n, k: mean(r[k] for r in load(d + m + ".jsonl") if r["name"] 
 pairs = [(m, r["name"], k) for m in ("qwen4", "swiftnext", "musetp", "musepp") for r in load(C + m + ".jsonl") if r["run"] == 1 and r["name"] != "warm" for k in ("pp", "tg") if (k, r["name"]) != ("pp", "short")]
 data["p225"] = round(-100 * mean(avg(C, m, n, k) / avg(P, m, n, k) - 1 for m, n, k in pairs), 1)
 data["g3"] = json.load(open(R + "/data/pcie3.json"))
+g3 = data["g3"]
+def path(key, size, g):
+    step = lambda n, k: [avg(d, key, n, k) for d in (A, B, C)]
+    grow = lambda s, m: [round(100 * x / s[0], 1) for x in s + [s[2] * m]]
+    read = mean(n / o for o, n in g3["short_prompts"][g])
+    write = next(x["prose"][1] / x["prose"][0] for x in g3["gain"] if x["m"].startswith({"muse": "Muse Glimmer на двух", "qwen4": "Qwen4"}[g]))
+    return grow(step(size, "pp"), read), grow(step("short", "tg"), write)
+bus = lambda k: [round(mean(r[f"cuda:{g}"][k + "_gbs"] for r in s for g in (0, 1)), 2) for s in mm] + [round(mean(g3["bus"][k][1]), 2)]
+m, q = path("musetp", "ctx14000", "muse"), path("qwen4", "ctx14000", "qwen4")
+data["path"] = [{"t": "Шина: в карту", "s": "измерено, ГБ/с", "v": bus("h2d")}, {"t": "Шина: из карты", "s": "измерено, ГБ/с", "v": bus("d2h")},
+                {"t": "Muse читает промпт", "s": "две карты, 15k токенов", "v": m[0], "e": 1}, {"t": "Muse пишет ответ", "s": "две карты, обычный текст", "v": m[1], "e": 1},
+                {"t": "Qwen4 читает промпт", "s": "две карты, 16k токенов", "v": q[0], "e": 1}, {"t": "Qwen4 пишет ответ", "s": "две карты, обычный текст", "v": q[1], "e": 1}]
+print(json.dumps(data["path"], ensure_ascii=False))
 h = open(R + "/scripts/template.html").read().replace("/*FONTS*/", open(R + "/scripts/fonts.css").read()).replace("/*DATA*/", json.dumps(data, ensure_ascii=False))
 open(R + "/index.html", "w").write(h)
 print(json.dumps(clocks, ensure_ascii=False))
